@@ -1,0 +1,29 @@
+{
+  "name": "pagequalis",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "PageQualis: a Chrome extension that scans the current page for common content-quality and accessibility issues.",
+  "scripts": {
+    "build": "node esbuild.config.mjs",
+    "watch": "node esbuild.config.mjs --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "check": "npm run typecheck && npm test && npm run build",
+    "package": "npm run build && node scripts/package.mjs",
+    "serve": "node scripts/serve.mjs"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.3.7",
+    "@types/jsdom": "^30.0.0",
+    "@types/node": "^26.6.6",
+    "adm-zip": "^0.6.1",
+    "esbuild": "^0.28.2",
+    "jsdom": "^30.1.3",
+    "typescript": "^7.0.2",
+    "vitest": "^5.0.5"
+  },
+  "dependencies": {
+    "axe-core": "^4.14.0"
+  }
+}

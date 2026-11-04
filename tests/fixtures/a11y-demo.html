@@ -1,0 +1,27 @@
+<!doctype html>
+<!-- Manual test page for the axe-core pass (not used by automated tests). Deliberately has no lang attribute. -->
+<html>
+<head>
+<meta charset="utf-8">
+<title>PageQualis accessibility demo</title>
+</head>
+<body>
+<h1>Accessibility demo</h1>
+<h3>Skipped heading level</h3>
+
+<!-- PageQualis's own rules: image without alt. axe's image-alt is switched off, so this must appear once. -->
+<img src="/missing.png" width="40" height="40">
+
+<!-- axe only: unlabeled form field (critical -> error). -->
+<input type="text" id="name">
+
+<!-- axe only: link with no accessible name (serious -> error). -->
+<a href="#"></a>
+
+<!-- axe only: low contrast (reported as a violation or as "needs review" depending on what the browser can measure). -->
+<p style="color:#ccc;background:#fff">Low contrast text</p>
+
+<!-- axe cannot measure text over a background image: should land in To review, never as an error. -->
+<div style="background:url(/bg.png) center / cover;height:60px"><p style="color:#777">Text over an image</p></div>
+</body>
+</html>

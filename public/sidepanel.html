@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PageQualis</title>
+    <link rel="stylesheet" href="sidepanel.css" />
+  </head>
+  <body>
+    <header class="panel app-head" id="app-head">
+      <div class="head-row">
+        <h1>PageQualis</h1>
+        <button id="scan-btn" type="button" hidden>Rescan</button>
+      </div>
+      <p id="page-url" class="url" title=""></p>
+      <div id="scan-meta" class="head-row head-foot" hidden>
+        <span id="last-scanned" class="last-scanned"></span>
+        <span id="scan-pill" class="status-pill" role="status" aria-live="polite" hidden></span>
+      </div>
+    </header>
+
+    <p id="status" class="message" hidden></p>
+    <progress id="progress" max="100" aria-label="Scan progress" hidden></progress>
+
+    <p id="context" class="context" hidden></p>
+
+    <main id="results">
+      <section id="page-validation" class="page-validation panel" aria-labelledby="page-validation-title" hidden>
+        <h2 id="page-validation-title">Page validation</h2>
+        <ul class="counts">
+          <li><button type="button" id="card-error" class="count-card" data-severity="error" disabled><span id="count-error" class="count">0</span><span class="count-label">Errors</span></button></li>
+          <li><button type="button" id="card-warning" class="count-card" data-severity="warning" disabled><span id="count-warning" class="count">0</span><span class="count-label">Warnings</span></button></li>
+          <li><button type="button" id="card-review" class="count-card" data-severity="review" disabled><span id="count-review" class="count">0</span><span class="count-label">To review</span></button></li>
+        </ul>
+        <div id="page-categories" class="categories"></div>
+      </section>
+
+      <details id="accessibility" class="a11y-card panel" hidden>
+        <summary class="bar section-bar">
+          <span class="bar-title">Accessibility <span class="engine">(axe-core)</span></span>
+          <span id="a11y-badge"></span>
+        </summary>
+        <div id="a11y-body" class="a11y-body"></div>
+      </details>
+    </main>
+
+    <details id="seo" class="seo-section panel" hidden>
+      <summary class="bar section-bar">
+        <span class="bar-title">SEO information</span>
+        <button type="button" id="seo-toggle" class="bar-action" aria-label="Expand all SEO groups" title="Expand all"></button>
+      </summary>
+      <div class="seo-box">
+        <div class="seo-head" aria-hidden="true"><span>Item</span><span>Current value</span></div>
+        <div id="seo-groups"></div>
+      </div>
+    </details>
+
+    <footer>
+      <p>
+        Automated checks find potential issues only. They are not an accessibility certification.
+      </p>
+      <p>PageQualis is an independent service and is not affiliated with, sponsored by, or endorsed by any brand.</p>
+    </footer>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+    <script src="sidepanel.js"></script>
+  </body>
+</html>

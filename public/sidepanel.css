@@ -1,0 +1,446 @@
+:root {
+  color-scheme: light dark;
+  --bg: #f7f8fa;
+  --surface: #ffffff;
+  --ink: #17212b;
+  --muted: #566372;
+  --line: #d7dde4;
+  --accent: #0b5a73;
+  --accent-ink: #ffffff;
+  --error: #a4191a;
+  --warning: #7a4e00;
+  --review: #1a4f94;
+  --ok: #1b6e3c;
+  --section: #566a82; /* Page validation, Accessibility, SEO information; the header alone uses --accent */
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #12181f;
+    --surface: #1b232c;
+    --ink: #e7ecf1;
+    --muted: #9aa7b5;
+    --line: #2f3a46;
+    --accent: #5cc0dd;
+    --accent-ink: #08222b;
+    --error: #ff8a88;
+    --warning: #f0c05a;
+    --review: #8fb8f2;
+    --ok: #6fcf97;
+    --section: #93a9c2;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 14px;
+  background: var(--bg);
+  color: var(--ink);
+  font: 14px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+h1 { margin: 0 0 2px; font-size: 18px; letter-spacing: 0.01em; }
+
+/*
+ * Top-level sections (header, Page validation, Accessibility, SEO information): a bordered panel with a softly tinted
+ * title band. Only the header also has a coloured left edge (and its own tone, --accent), which keeps it the most
+ * prominent block; the three below it share --section. The band is decoration; the titles carry the meaning, so
+ * nothing depends on colour.
+ */
+.panel {
+  --tone: var(--section);
+  margin: 0 0 12px;
+  background: var(--surface);
+  border: 1px solid color-mix(in srgb, var(--tone) 40%, var(--line));
+  border-radius: 8px;
+  overflow: hidden;
+}
+header.panel,
+.panel > summary.section-bar,
+.panel > h2 {
+  background: linear-gradient(90deg, color-mix(in srgb, var(--tone) 16%, var(--surface)), var(--surface));
+}
+/* The header stays on screen while the panel scrolls, so Rescan and the scan state are always reachable. */
+header.panel {
+  --tone: var(--accent);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  padding: 8px 12px;
+  margin-bottom: 8px;
+  border-left: 4px solid var(--tone);
+  box-shadow: 0 2px 6px color-mix(in srgb, var(--ink) 14%, transparent);
+}
+.head-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+header.panel h1 { margin: 0; }
+header.panel button { padding: 5px 12px; font-size: 13px; }
+/* One line, with the full address in the tooltip, so the sticky header stays short. */
+header.panel .url { margin: 2px 0 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.head-foot { margin-top: 6px; }
+.last-scanned { min-width: 0; font-size: 12px; color: var(--muted); }
+/* Sticky header covers the top of the viewport, so scroll targets stop below it. */
+html { scroll-padding-top: calc(var(--head-h, 0px) + 8px); }
+h2 { margin: 18px 0 6px; font-size: 14px; }
+
+.url {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+[hidden] { display: none !important; }
+
+button {
+  font: inherit;
+  font-weight: 600;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  cursor: pointer;
+}
+button:disabled { opacity: 0.55; cursor: progress; }
+button:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+
+#progress { display: block; width: 100%; height: 8px; margin: 0 0 8px; accent-color: var(--accent); }
+
+/* One-off messages (errors, hints, "Highlighted on the page."). The scan state itself is the pill in the header. */
+.message { margin: 0 0 8px; color: var(--muted); }
+.message.is-error { color: var(--error); }
+
+/* Scan state pill. The symbol is in the text (or drawn for "running"), so colour is never the only cue. */
+.status-pill[data-tone="run"] { color: var(--accent); }
+.status-pill[data-tone="run"]::before { content: "●"; margin-right: 5px; animation: pulse 1s ease-in-out infinite; }
+@keyframes pulse { 50% { opacity: 0.25; } }
+@media (prefers-reduced-motion: reduce) {
+  .status-pill[data-tone="run"]::before { animation: none; }
+}
+
+.context { margin: 0 0 8px; color: var(--muted); font-size: 12px; }
+
+.counts {
+  display: flex;
+  gap: 8px;
+  margin: 0 0 4px;
+  padding: 0;
+  list-style: none;
+}
+.counts li {
+  flex: 1;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+/* A card is a button only while its count is above 0; it then jumps to that severity section. */
+.count-card {
+  display: block;
+  width: 100%;
+  padding: 8px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 400;
+  text-align: center;
+}
+.count-card:disabled { opacity: 1; cursor: default; }
+.count-card:not(:disabled):hover { background: var(--bg); }
+.count-label { display: block; margin-top: 4px; font-size: 16px; font-weight: 700; line-height: 1.3; color: var(--muted); }
+.count-card[data-severity="error"] .count-label { color: var(--error); }
+.count-card[data-severity="warning"] .count-label { color: var(--warning); }
+.count-card[data-severity="review"] .count-label { color: var(--review); }
+.count { display: block; font-size: 16px; font-weight: 500; color: var(--muted); line-height: 1.3; }
+
+
+.seo-box {
+  --seo-label-col: 34%; /* shared by the heading row and every section table so the divider lines up */
+  margin: 0;
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+}
+.seo-head {
+  display: grid;
+  grid-template-columns: var(--seo-label-col) 1fr;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 700;
+  border-bottom: 2px solid var(--line);
+}
+.seo-head span { padding: 6px 8px; }
+.seo-head span:first-child { border-right: 1px solid var(--line); }
+
+/* Shared clickable bar for every collapsible block (SEO sections, severity sections, finding rows). */
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  list-style: none;
+}
+.bar::-webkit-details-marker { display: none; }
+.bar:focus-visible { outline: 3px solid var(--ink); outline-offset: -3px; }
+/* Round + / − button on the right of a collapsible bar (SEO "expand all / collapse all"). 24x24, the minimum target. */
+.bar-action {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  background: transparent;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  color: var(--accent);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1;
+}
+.bar-action:hover { background: var(--bg); }
+.bar-title { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+
+/* Chevron: points right when collapsed, down when open. Decorative; <details> already exposes the state. */
+.bar::before {
+  content: "";
+  flex: none;
+  width: 6px;
+  height: 6px;
+  margin: 0 3px 0 2px;
+  border-right: 2px solid var(--muted);
+  border-bottom: 2px solid var(--muted);
+  transform: rotate(-45deg);
+  transition: transform 0.12s ease;
+}
+details[open] > .bar::before { transform: rotate(45deg); }
+@media (prefers-reduced-motion: reduce) {
+  .bar::before { transition: none; }
+}
+
+.seo-group-bar {
+  padding: 6px 8px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+  font-weight: 700;
+}
+.seo-group + .seo-group .seo-group-bar { border-top: 1px solid var(--line); }
+
+/* Count pill (missing items, findings in a section, findings in a group). Colour follows severity when given. */
+/* Whole-pixel border and fixed height: a fractional border (e.g. 1.5px) renders unevenly and looks pixelated. */
+.count-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  height: 20px;
+  min-width: 20px;
+  padding: 0 5px;
+  border: 2px solid currentColor;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--muted);
+}
+.count-pill[data-severity="error"] { color: var(--error); }
+.count-pill[data-severity="warning"] { color: var(--warning); }
+.count-pill[data-severity="review"] { color: var(--review); }
+
+/* Separate borders (no spacing) so the label column is exactly --seo-label-col wide, like the heading row. */
+.seo-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+}
+.seo-table col:first-child { width: var(--seo-label-col); }
+.seo-table th,
+.seo-table td {
+  padding: 6px 8px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+/* Label column: divider on the right and a very light tint, kept subtler than the section bars (--bg). */
+.seo-table tbody th {
+  font-weight: 600;
+  border-right: 1px solid var(--line);
+  background: color-mix(in srgb, var(--bg) 45%, var(--surface));
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.seo-table tbody tr:last-child th,
+.seo-table tbody tr:last-child td { border-bottom: 0; }
+.seo-table .is-unset { color: var(--muted); }
+.seo-table .is-missing { color: var(--muted); font-weight: 600; }
+.seo-table .is-missing[data-severity="error"] { color: var(--error); }
+.seo-table .is-missing[data-severity="warning"] { color: var(--warning); }
+.seo-table .is-missing[data-severity="review"] { color: var(--review); }
+
+.section-bar { padding: 8px 10px; font-size: 14px; font-weight: 700; }
+
+/* Page validation: heading, cards, then one bar per category. */
+.page-validation { padding-bottom: 10px; }
+.page-validation h2 { margin: 0 0 10px; padding: 8px 10px; font-size: 14px; }
+.page-validation .counts { margin: 0 10px; }
+.categories {
+  margin: 8px 10px 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.category-row,
+.category-bar { padding: 8px 10px; font-weight: 600; }
+.category-row { display: flex; align-items: center; gap: 8px; }
+.categories > * + * { border-top: 1px solid var(--line); }
+.category > .finding { margin: 0 8px 6px; }
+.category-hosts { margin: 0 10px 8px; padding-left: 28px; font-size: 12px; color: var(--muted); }
+.category-hosts li { margin: 0 0 2px; overflow-wrap: anywhere; }
+.category-note { margin: 0 10px 8px; font-size: 12px; color: var(--muted); }
+.categories > .empty { margin: 0; border: 0; border-radius: 0; border-top: 1px solid var(--line); }
+
+/* "Passed" and other text status pills; the symbol in the text means colour is never the only cue. */
+.status-pill {
+  flex: none;
+  padding: 1px 8px;
+  border: 2px solid currentColor;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--muted);
+}
+.status-pill[data-tone="ok"] { color: var(--ok); }
+.status-pill[data-tone="error"] { color: var(--error); }
+.status-pill[data-tone="note"] { color: var(--review); }
+
+/* Accessibility card: one distinct block with its own state. */
+.a11y-body { padding: 8px 10px 10px; }
+.engine { font-weight: 400; color: var(--muted); }
+.a11y-body > * + * { margin-top: 8px; }
+.a11y-note { margin: 0; font-size: 12px; color: var(--muted); }
+.a11y-note.is-error { color: var(--error); font-weight: 600; }
+.a11y-strip { display: flex; gap: 6px; }
+/* Buttons, like the Page validation cards; disabled (not clickable) at 0. */
+.a11y-cell {
+  flex: 1;
+  padding: 6px 4px;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--muted);
+}
+.a11y-cell:disabled { opacity: 1; cursor: default; }
+.a11y-cell:not(:disabled):hover { background: var(--bg); }
+.a11y-cell .count { display: block; font-size: 18px; font-weight: 700; }
+.a11y-cell .unit { font-size: 11px; font-weight: 400; color: var(--muted); }
+.unit-pill { white-space: nowrap; padding: 0 8px; }
+.a11y-cell .cell-label { display: block; line-height: 1.2; }
+.a11y-cell[data-severity="error"] .count { color: var(--error); }
+.a11y-cell[data-severity="warning"] .count { color: var(--warning); }
+.a11y-cell[data-severity="review"] .count { color: var(--review); }
+
+.tier > .finding { margin: 4px 0 0 10px; }
+.tier-bar { padding: 4px 0; font-size: 13px; font-weight: 700; }
+
+/* One finding (or group of findings from one rule): a single line until expanded. */
+.finding {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left-width: 4px;
+  border-radius: 6px;
+}
+.finding[data-severity="error"] { border-left-color: var(--error); }
+.finding[data-severity="warning"] { border-left-color: var(--warning); }
+.finding[data-severity="review"] { border-left-color: var(--review); }
+
+.finding-bar { padding: 6px 10px; font-weight: 600; }
+.finding-body { padding: 0 12px 8px 26px; }
+.finding-body p { margin: 0 0 6px; }
+.finding .fix { color: var(--muted); }
+.finding .rule { margin: 0; font-size: 11px; color: var(--muted); }
+.finding .reference { margin: 0 0 2px; font-size: 11px; color: var(--muted); }
+.finding .reference a { color: var(--accent); }
+.finding .reference a svg { margin-left: 3px; vertical-align: -1px; }
+
+/* A finding that can be shown on the page: the whole row is the button. */
+.locate {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  width: 100%;
+  padding: 2px 4px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  font-weight: 400;
+  text-align: left;
+}
+.locate:hover { background: var(--bg); border-color: var(--line); }
+.locate-hint { display: block; margin-top: 2px; font-size: 11px; color: var(--muted); }
+.locate-row { display: flex; align-items: baseline; gap: 6px; }
+.locate-row .locate { flex: 1; width: auto; min-width: 0; }
+/* Icon button, 24x24: the minimum target size. */
+.copy-selector {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  color: var(--accent);
+  align-self: center;
+}
+.copy-selector:hover { background: var(--bg); }
+.copy-selector[data-copied="true"] { color: var(--ok); border-color: currentColor; }
+.locate-text { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+
+.group-items { margin: 0 0 6px; padding-left: 18px; }
+.group-items li { margin: 0 0 4px; overflow-wrap: anywhere; }
+
+.badge { font-weight: 700; }
+[data-severity="error"] .badge { color: var(--error); }
+[data-severity="warning"] .badge { color: var(--warning); }
+[data-severity="review"] .badge { color: var(--review); }
+
+.empty { padding: 12px; border: 1px dashed var(--line); border-radius: 6px; color: var(--muted); }
+
+footer { margin-top: 20px; font-size: 11px; color: var(--muted); }
+footer p { margin: 0; }
+
+/* Feedback for an action (show on page, copy). Fixed to the bottom so it is seen wherever the panel is scrolled. */
+.toast {
+  position: fixed;
+  left: 14px;
+  right: 14px;
+  bottom: 14px;
+  z-index: 20;
+  padding: 8px 12px;
+  background: var(--ink);
+  color: var(--bg);
+  border-left: 4px solid var(--accent);
+  border-radius: 6px;
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--ink) 35%, transparent);
+  font-size: 13px;
+  font-weight: 600;
+}
+.toast.is-error { border-left-color: var(--error); }
