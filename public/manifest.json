@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "PageQualis",
   "version": "0.1.0",
-  "description": "Scan the current page for metadata, image, link, heading and accessibility issues. Runs locally; sends no data.",
+  "description": "Scan the current page for metadata, image, heading and accessibility issues. Runs locally; sends no data.",
   "minimum_chrome_version": "116",
   "permissions": ["activeTab", "scripting", "sidePanel"],
   "action": {
