@@ -1,9 +1,9 @@
 # Chrome Web Store listing copy (draft: edit before submitting)
 
-**Name:** PageQualis  (name not yet checked: search the Web Store and trademark registers before launch)
+**Name:** PageQualis
 
 **Short description (max 132 chars; same as manifest):**
-Scan the current page for metadata, image, link, heading and accessibility issues. Runs locally; sends no data.
+Scan the current page for metadata, image, heading and accessibility issues. Runs locally; sends no data.
 
 **Category:** Developer Tools (or Accessibility)
 
