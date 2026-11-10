@@ -5,7 +5,7 @@ content-quality and accessibility issues. Works on any
 public web page. Automated findings are **potential issues, not an accessibility certification**.
 PageQualis is an independent project.
 
-**Status: Increment 3 complete (axe-core accessibility pass and the restructured panel).** Toolbar click -> side panel opens -> scanner
+Toolbar click -> side panel opens -> scanner
 injected -> rules run -> findings rendered. Click a finding that points at a page element to scroll to it and outline it
 on the page, or use its copy icon to copy the element's CSS selector.
 
@@ -34,7 +34,8 @@ on the page, or use its copy icon to copy the element's CSS selector.
 Accessibility checks run automatically straight after the other checks, using a bundled copy of
 [axe-core](https://github.com/dequelabs/axe-core) (MPL-2.0). The first results appear immediately and the
 accessibility findings appear in the **Accessibility** card when the engine finishes. They never change the Page
-validation cards.
+validation cards. axe-core keeps its own licence: the full text is in `node_modules/axe-core/LICENSE` and is copied
+next to the engine as `dist/vendor/axe-core-LICENSE.txt`.
 
 Known limits:
 - **Lazy images** below the fold are not forced to load. The panel asks you to scroll through the page and **Rescan**.
@@ -76,6 +77,8 @@ tests/                  Vitest + jsdom, HTML fixtures in tests/fixtures/
 
 ## Develop
 ```bash
+git clone https://github.com/vsaminathan/pagequalis.git
+cd pagequalis
 npm install
 npm run check      # typecheck + tests + build
 npm run watch      # rebuild TS on change (re-run build after editing public/)
@@ -114,17 +117,7 @@ buttons with a visible focus ring; the panel is readable in dark mode.
 `activeTab` access is per tab and ends when the tab navigates. This is the first thing to confirm
 works as designed on your Chrome version.
 
-## Test against AEM (unvalidated assumptions to check)
-1. Open a published page of your AEMaaCS site. Click the icon, scan, and check the context line.
-2. On author, use **Page Information > View as Published** (opens with `?wcmmode=disabled`).
-   Scan that tab. Do **not** scan the `editor.html` authoring UI; it wraps your page in an iframe
-   and is out of scope.
-3. Confirm: (a) AEM detection signals match your markup, (b) your custom components' wrapper classes,
-   (c) which editable-template wrappers appear on your pages. These feed `src/shared/config.ts`.
-
-## Publish to the Chrome Web Store
-See `docs/PUBLISHING.md` (step by step), `docs/STORE_LISTING.md` (copy and permission justifications)
-and `docs/PRIVACY.md` (privacy policy text to host).
-```bash
-npm run package    # builds, then writes release/pagequalis-<version>.zip
-```
+## License
+Copyright (c) 2026 vsaminathan. All rights reserved. PageQualis is free to use but is **not open source**: you may not
+copy, modify or redistribute its source code without written permission. See [LICENSE](LICENSE). The bundled
+axe-core engine is a separate work under MPL-2.0 and is not covered by this licence.
