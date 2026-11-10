@@ -1,0 +1,31 @@
+PageQualis
+Copyright (c) 2026 vsaminathan. All rights reserved.
+
+This software and its source code are proprietary. No licence is granted except
+as stated below.
+
+1. Use. You may install and use the PageQualis browser extension, as published
+   by the copyright holder, free of charge for your own personal or internal
+   business purposes.
+
+2. Restrictions. Without the prior written permission of the copyright holder,
+   you may not copy, modify, merge, translate, adapt, publish, distribute,
+   sublicense, sell, rent, or lease the source code or any part of it, create
+   derivative works from it, or redistribute the extension in source or binary
+   form, whether modified or not.
+
+3. Viewing. The source code may be made visible to you for reference only.
+   Visibility of the source code does not grant any right to use it other than
+   as stated in section 1.
+
+4. Third-party components. PageQualis includes axe-core, which is licensed
+   separately under the Mozilla Public License 2.0 and is not covered by this
+   licence. Its licence text is in node_modules/axe-core/LICENSE and is copied
+   to dist/vendor/axe-core-LICENSE.txt when the extension is built.
+
+5. No warranty. THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+   EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+   MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO
+   EVENT SHALL THE COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+   LIABILITY ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR ITS USE.
+   Findings are potential issues and are not an accessibility certification.

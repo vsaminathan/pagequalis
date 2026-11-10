@@ -35,5 +35,3 @@ The store needs a public URL for the policy. GitHub Pages is free for public rep
   so the source and its history stay private until you choose to publish them.
 - Use a personal GitHub account with "Keep my email addresses private" turned on, and commit with the
   `<id>+<username>@users.noreply.github.com` address (`git config user.email ...`).
-- Do not publish this repository's existing history as it is: every commit carries the author's work email. If you
-  ever make the source public, publish a fresh repository with a single commit made under the personal address.
