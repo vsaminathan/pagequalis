@@ -1,8 +1,11 @@
 # PageQualis
 
-Chrome extension (Manifest V3, TypeScript) that scans the page you are viewing for common
-content-quality and accessibility issues. Works on any
-public web page. Automated findings are **potential issues, not an accessibility certification**.
+PageQualis is a Chrome extension (Manifest V3, TypeScript) that scans the currently viewed web page for common content-quality, SEO, and accessibility issues.
+
+It works on public web pages and presents findings in a side panel, helping you identify potential issues and navigate directly to the affected elements.
+
+Automated findings indicate **potential issues and do not constitute an accessibility certification.** 
+
 PageQualis is an independent project.
 
 Toolbar click -> side panel opens -> scanner
@@ -116,6 +119,14 @@ buttons with a visible focus ring; the panel is readable in dark mode.
 **If the panel says it has no access to a tab:** click the toolbar icon on that tab.
 `activeTab` access is per tab and ends when the tab navigates. This is the first thing to confirm
 works as designed on your Chrome version.
+
+## Development & AI Assistance
+
+This product was independently conceived, designed, and developed by me.
+
+Claude Code was used as an AI-assisted development tool throughout the implementation process, helping accelerate coding, debugging, and iterative refinement.
+
+Product vision, feature definition, design decisions, and overall development direction were driven by me.
 
 ## License
 Copyright (c) 2026 vsaminathan. All rights reserved. PageQualis is free to use but is **not open source**: you may not
