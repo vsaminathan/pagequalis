@@ -10,7 +10,7 @@ describe('images/alt-missing', () => {
     const [f, ...rest] = await altMissingRule.run(loadFixture('img-no-alt.html'));
     expect(rest).toHaveLength(0);
     expect(f).toMatchObject({ ruleId: 'images/alt-missing', category: 'images', severity: 'error' });
-    expect(f?.message).toContain('/missing-alt.jpg');
+    expect(f?.message).toContain('an inline data image');
     expect(f?.selector).toContain('img');
     expect(f?.recommendation.length).toBeGreaterThan(20);
   });
