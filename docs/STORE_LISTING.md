@@ -3,41 +3,52 @@
 **Name:** PageQualis
 
 **Short description (max 132 chars; same as manifest):**
-Scan the current page for metadata, image, heading and accessibility issues. Runs locally; sends no data.
+Scan the current page for metadata, image, heading, and accessibility issues. Runs locally; sends no data.
 
-**Category:** Developer Tools (or Accessibility)
+**Category:** Developer Tools
 
-**Detailed description (draft):**
-PageQualis helps content authors, QA teams and developers review a page before and after publishing. Click the
-toolbar icon to scan the current tab. You get a clear list of potential issues, each with an explanation and a
-recommended fix. Click a finding to outline the element on the page, or copy its selector.
+**Detailed description:**
+PageQualis helps content authors, developers, and QA teams review web pages before and after publishing. Click the toolbar icon to scan the current tab. PageQualis presents a clear list of potential issues, each with an explanation and a recommended fix. Select a finding to highlight the affected element on the page or copy its CSS selector for further investigation.
 
-What it checks
-- Page validation: metadata and SEO tags (title, description, canonical, Open Graph, language), heading structure,
-  broken or unloaded images, and failed CSS, JavaScript, font and media requests.
-- Accessibility: WCAG 2.0, 2.1 and 2.2 level A and AA checks powered by the open-source axe-core engine, plus missing
-  image alt text. Results are grouped by rule, with the affected elements listed under each.
-- A table of the page's current SEO values.
+**What it checks**
+Page quality and SEO 
+  - Metadata and SEO tags, including title, description, canonical URL, Open Graph, and document language.
+  - Heading structure and hierarchy.
+  - Broken or failed image loads.
+  - Failed CSS, JavaScript, font, and media resource requests.
+  - A table showing the page's current SEO values.
 
-How it works
-- Everything runs in your browser. No data is collected or sent anywhere.
-- It scans only the tab you choose, only when you click the toolbar icon or Rescan.
-- Results are remembered per tab while the panel is open, so you can switch tabs and come back.
-- The only change it makes to a page is a temporary outline around the element you ask to see.
+**Accessibility** 
+  - WCAG 2.0, 2.1, and 2.2 Level A and AA accessibility checks powered by the open-source axe-core engine.
+  - Missing image alternative text (alt text).
+  - Results grouped by accessibility rule, with affected page elements listed under each finding.
+
+**How it works**
+  - **Runs locally**: All scanning and analysis happen in your browser. No page data is collected or sent to an external service.
+  - **User initiated**: PageQualis scans only the tab you choose, and only when you click the toolbar icon or select Rescan.
+  - **Per-tab results**: Results are remembered per tab while the side panel is open, allowing you to switch tabs and return to previous results.
+  - **Minimal page interaction**: The only visible page change is a temporary outline around an element you choose to inspect.
 
 Automated checks find potential issues. They are not an accessibility certification, and some items need a person to
-decide. PageQualis is an independent project.
+decide. 
+
+PageQualis is an independent project.
 
 **Single purpose:** Review the currently open web page for common content-quality and accessibility issues.
 
 ## Permission justifications (paste into the dashboard's Privacy tab)
-- **activeTab:** Lets PageQualis read the structure of the page the user is viewing, only after the user clicks the toolbar icon.
-- **scripting:** Injects PageQualis's own bundled scanner and its bundled copy of the axe-core accessibility engine into the active tab when the user starts a scan.
-- **sidePanel:** Displays scan results in Chrome's side panel.
-- No host permissions are requested, and no content scripts run until the user starts a scan.
+- **activeTab:** Lets PageQualis access the structure and content of the currently viewed page after the user explicitly clicks the extension's toolbar icon.
+- **scripting:** Injects PageQualis's bundled scanner and its bundled copy of the axe-core accessibility engine into the active tab when the user initiates a scan.
+- **sidePanel:** Displays scan results, explanations, affected elements, and recommended fixes in Chrome's side panel.
+- **Host permissions** PageQualis does not request persistent host permissions. It uses the temporary access granted through activeTab when the user initiates a scan.
+- No content scripts are registered to run automatically on visited pages.
 
 ## Data and code declarations
-- Remote code: **No.** All code is bundled in the package, including axe-core (`vendor/axe.min.js`). Nothing is
+- Remote code: **No.**
+  - All JavaScript is bundled with the extension.
+  - axe-core is included locally at vendor/axe.min.js.
+  - No JavaScript is downloaded from external servers.
+  - No remotely hosted code is evaluated at runtime.
   fetched or evaluated at runtime.
 - Third-party open-source code: axe-core, Mozilla Public License 2.0, shipped unmodified with its
   licence at `vendor/axe-core-LICENSE.txt`.
