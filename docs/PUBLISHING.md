@@ -15,7 +15,7 @@ Details change; confirm each step against the dashboard and developer.chrome.com
 3. Search the Web Store and trademark registers for "PageQualis". Do not use other companies' names or logos in the listing.
 4. Bump `version` in public/manifest.json and package.json (every upload needs a higher version).
 5. `npm run check`, then `npm run package`.
-6. Load dist/ unpacked and run the manual checklist in README.md.
+6. Load dist/ unpacked and run the manual checklist in docs/RELEASE_CHECKLIST.md.
 
 ## Submit
 1. Dashboard > **Add new item** > upload `release/pagequalis-<version>.zip`.
