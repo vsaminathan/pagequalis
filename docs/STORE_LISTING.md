@@ -1,9 +1,9 @@
 # Chrome Web Store listing copy (draft: edit before submitting)
 
-**Name:** PageQualis
+**Name:** PageQualis - Webpage Quality Companion
 
 **Short description (max 132 chars; same as manifest):**
-Scan the current page for metadata, image, heading, and accessibility issues. Runs locally; sends no data.
+Scan webpages for SEO, image, and accessibility issues. Highlight problem elements and fix them faster. Runs locally; sends no data.
 
 **Category:** Developer Tools
 

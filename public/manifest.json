@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "PageQualis",
+  "name": "PageQualis - Webpage Quality Companion",
   "version": "1.0.0",
-  "description": "Scan the current page for metadata, image, heading and accessibility issues. Runs locally; sends no data.",
+  "description": "Scan webpages for SEO, image, and accessibility issues. Highlight problem elements and fix them faster. Runs locally; sends no data.",
   "minimum_chrome_version": "116",
   "permissions": ["activeTab", "scripting", "sidePanel"],
   "action": {
