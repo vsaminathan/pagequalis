@@ -67,7 +67,7 @@ src/shared/             Finding/Rule types, default config, isScannable()
 src/core/               context detection, rule runner, severity aggregation, panel sections, SEO table, request history, per-tab memory
 src/rules/<category>/   one rule per file; register in src/rules/index.ts
 src/content/            scanner.ts, highlight.ts and axe-runner.ts, injected into the page on demand
-dist/vendor/            axe.min.js copied verbatim from node_modules at build time, with its licence
+dist/vendor/            axe.js (unminified) copied verbatim from node_modules at build time, with its licence
 src/sidepanel/          side panel UI (plain TypeScript, no framework)
 src/background/         service worker: opens the side panel on toolbar click
 tests/                  Vitest + jsdom, HTML fixtures in tests/fixtures/

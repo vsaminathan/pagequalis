@@ -46,7 +46,7 @@ PageQualis is an independent project.
 ## Data and code declarations
 - Remote code: **No.**
   - All JavaScript is bundled with the extension.
-  - axe-core is included locally at vendor/axe.min.js.
+  - axe-core is included locally at vendor/axe.js.
   - No JavaScript is downloaded from external servers.
   - No remotely hosted code is evaluated at runtime.
   fetched or evaluated at runtime.

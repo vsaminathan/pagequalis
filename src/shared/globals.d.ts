@@ -18,6 +18,6 @@ declare global {
   var __pagequalis: PageQualisPageApi | undefined;
   // Set by the injected accessibility runner, in the same isolated world.
   var __pagequalisA11y: PageQualisA11yApi | undefined;
-  // Provided by vendor/axe.min.js once it has been injected.
+  // Provided by vendor/axe.js once it has been injected.
   var axe: AxeApi | undefined;
 }

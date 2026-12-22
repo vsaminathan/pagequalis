@@ -11,9 +11,9 @@ cpSync('public', 'dist', { recursive: true });
 
 // axe-core ships as a separate file, copied verbatim rather than bundled: it keeps our own output small and
 // readable, and keeps the engine byte-identical to the published package (MPL-2.0, so its licence ships too).
-// Only axe.min.js is copied; the package's 1.2 MB of locales is not used.
+// Only the readable, unminified axe.js is copied (the Web Store rejected the minified build as obfuscated); the package's 1.2 MB of locales is not used.
 mkdirSync('dist/vendor', { recursive: true });
-cpSync('node_modules/axe-core/axe.min.js', 'dist/vendor/axe.min.js');
+cpSync('node_modules/axe-core/axe.js', 'dist/vendor/axe.js');
 cpSync('node_modules/axe-core/LICENSE', 'dist/vendor/axe-core-LICENSE.txt');
 
 /** @type {import('esbuild').BuildOptions} */
@@ -22,7 +22,7 @@ const options = {
     sidepanel: 'src/sidepanel/sidepanel.ts', // side panel UI
     'service-worker': 'src/background/service-worker.ts', // opens the side panel
     scanner: 'src/content/scanner.ts', // injected into the page on demand
-    'axe-runner': 'src/content/axe-runner.ts', // injected after vendor/axe.min.js, once the scan has rendered
+    'axe-runner': 'src/content/axe-runner.ts', // injected after vendor/axe.js, once the scan has rendered
   },
   bundle: true,
   format: 'iife',

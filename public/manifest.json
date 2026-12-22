@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "PageQualis - Webpage Quality Companion",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Scan webpages for SEO, image, and accessibility issues. Highlight problem elements and fix them faster. Runs locally; sends no data.",
   "minimum_chrome_version": "116",
   "permissions": ["activeTab", "scripting", "sidePanel"],

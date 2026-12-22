@@ -287,7 +287,7 @@ async function runA11yPass(token: number, tabId: number): Promise<void> {
       func: () => ({ engine: typeof globalThis.axe !== 'undefined', runner: !!globalThis.__pagequalisA11y }),
     });
     const loaded = probe?.result ?? { engine: false, runner: false };
-    const files = [...(loaded.engine ? [] : ['vendor/axe.min.js']), ...(loaded.runner ? [] : ['axe-runner.js'])];
+    const files = [...(loaded.engine ? [] : ['vendor/axe.js']), ...(loaded.runner ? [] : ['axe-runner.js'])];
     if (files.length > 0) await chrome.scripting.executeScript({ target: { tabId }, files });
 
     const [injection] = await chrome.scripting.executeScript({
