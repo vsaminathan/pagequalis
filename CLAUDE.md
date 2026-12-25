@@ -88,8 +88,10 @@ The panel is narrow and more validations will be added in later increments, so i
   with a spike page; fonts were not part of the spike. Top frame only; the 250-entry buffer limit is reported as incomplete.
 
 ## Accessibility (axe-core)
-- The engine is axe-core (MPL-2.0), copied verbatim to `dist/vendor/axe.js` (the unminified build; the minified one was rejected by the Web Store as obfuscated) with its licence by
-  esbuild.config.mjs. It is never bundled into our own code and never fetched remotely.
+- The engine is axe-core (MPL-2.0), copied to `dist/vendor/axe.js` with its licence by esbuild.config.mjs. It is the unminified build (the minified one was
+  rejected by the Web Store as obfuscated) with ONE block cut out by scripts/axe-patch.mjs: core-js's legacy Object.create
+  fallback (IE8 and older), which the store flagged. The build fails if that block is not found exactly once; never call
+  the shipped file "unmodified" or "byte-identical". It is never bundled into our own code and never fetched remotely.
 - It runs as a **second phase**, after the scan has rendered: the panel injects the engine (only if the page does not
   already have it) and `axe-runner.js`, then merges the findings and recalculates the counts. This is the one
   documented exception to "one rule per module in ALL_RULES" - the pass is asynchronous and cannot be a `Rule`.

@@ -50,8 +50,8 @@ PageQualis is an independent project.
   - No JavaScript is downloaded from external servers.
   - No remotely hosted code is evaluated at runtime.
   fetched or evaluated at runtime.
-- Third-party open-source code: axe-core, Mozilla Public License 2.0, shipped unmodified with its
-  licence at `vendor/axe-core-LICENSE.txt`.
+- Third-party open-source code: axe-core, Mozilla Public License 2.0, shipped as the unminified npm build with one legacy
+  polyfill block removed (see docs/APPEAL_NOTES.md), with its licence at `vendor/axe-core-LICENSE.txt`.
 - Data collected: **None.** Do not tick any data-collection category; certify the three data-use statements.
 - Privacy policy URL: host docs/PRIVACY.md somewhere public (GitHub Pages, Google Sites) and paste the link.
 

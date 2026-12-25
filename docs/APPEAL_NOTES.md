@@ -23,3 +23,18 @@ to `node_modules/axe-core/axe.js`) and no `axe.min.js`; `tests/manifest.test.ts`
 Ship the readable `node_modules/axe-core/axe.js` (same version, unminified) as `vendor/axe.js`.
 Touch points: `esbuild.config.mjs`, `src/sidepanel/sidepanel.ts` (injection path), and the docs that name
 `axe.min.js`. Bump the version, add a test that `axe.min.js` is absent, run `npm run check` and a manual scan.
+
+## Second rejection (1.0.1): readable axe.js still flagged
+Snippet: `return LT + SCRIPT + GT + content + LT + '/' + SCRIPT + GT;` and `var JS = 'java' + SCRIPT + ':';`.
+Both are core-js's legacy Object.create fallback (IE8 and older: ActiveXObject, javascript: iframe), unreachable in Chrome.
+1.0.2 cuts that block from the shipped copy with `scripts/axe-patch.mjs` (build fails if the block is not found exactly
+once; `tests/axe-patch.test.ts` covers it). The file is therefore no longer byte-identical to the npm package, and the
+hash evidence above applies to the original only. Everything else in axe.js is as published.
+
+## Appeal of 1.0.1 denied: submit 1.0.2
+Item gpahefndhokeelfobmkiidfpokfbkbae. Policy: "Code Readability Requirements". Corrective action: remove the obfuscated
+code from vendor/axe.js (samples: the same two core-js lines). We submit 1.0.2 with the block removed by
+`scripts/axe-patch.mjs`. `release/pagequalis-1.0.2.zip`: `vendor/axe.js` SHA-256
+`14d8660ebfcc40315a5f6aadfcbb5eb812e6994f0229d1e75c1c1d9820c9fe04`; it differs from the npm axe-core 4.14.0 `axe.js`
+only by the removed legacy Object.create fallback (replaced by `module.exports = Object.create;`).
+Do not describe it as byte-identical to the vendor file.
