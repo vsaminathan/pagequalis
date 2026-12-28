@@ -1,4 +1,4 @@
-// Injected into the page after vendor/axe.min.js, on demand, once the main scan has already rendered.
+// Injected into the page after vendor/axe.js, on demand, once the main scan has already rendered.
 // Runs the engine over the live DOM in the extension's isolated world and returns mapped findings.
 // It reads the page only; nothing is sent anywhere and the page is never modified.
 import { axeRunOptions, mapAxeResults, type AxeRunLike } from '../rules/accessibility/map-axe';

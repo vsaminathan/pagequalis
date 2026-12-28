@@ -24,3 +24,15 @@ describe('manifest.json', () => {
     expect(manifest.description.length).toBeLessThanOrEqual(132);
   });
 });
+
+// The Web Store rejected the minified axe build as "obfuscated code". Only the readable build may ship.
+describe('bundled axe-core', () => {
+  it('ships the unminified axe.js and no minified build', () => {
+    const config = readFileSync('esbuild.config.mjs', 'utf8');
+    expect(config).toContain("'dist/vendor/axe.js'");
+    expect(config).not.toMatch(/cpSync\([^)]*axe\.min\.js/);
+    const panel = readFileSync('src/sidepanel/sidepanel.ts', 'utf8');
+    expect(panel).toContain("'vendor/axe.js'");
+    expect(panel).not.toContain('axe.min.js');
+  });
+});
