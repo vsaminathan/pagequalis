@@ -8,7 +8,7 @@ Tick each item on the exact build you will upload (`npm run package`, then load 
 - [X] `npm run package` creates `release/pagequalis-<version>.zip`; `manifest.json` is at the zip root.
 - [X] `version` is higher than the last upload, in both `public/manifest.json` and `package.json`.
 - [X] Permissions are still only `activeTab`, `scripting`, `sidePanel` (`tests/manifest.test.ts` enforces it).
-- [X] `dist/vendor/axe.js` is `node_modules/axe-core/axe.js` (unminified; no `axe.min.js`) minus the Object.create fallback removed by `scripts/axe-patch.mjs` (no `ActiveXObject` in the file), and its licence is shipped.
+- [X] `dist/vendor/axe.js` is the npm `axe-core/axe.js` (unminified; no `axe.min.js`) minus the Object.create fallback removed by `scripts/axe-patch.mjs` (no `ActiveXObject` in the file), and its licence is shipped.
 
 ## 2. Things never confirmed in Chrome (confirm these first)
 - [X] **Failed accessibility pass.** Force a failure (for example block the engine file) and check the card says

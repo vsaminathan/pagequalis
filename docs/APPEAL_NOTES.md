@@ -38,3 +38,10 @@ code from vendor/axe.js (samples: the same two core-js lines). We submit 1.0.2 w
 `14d8660ebfcc40315a5f6aadfcbb5eb812e6994f0229d1e75c1c1d9820c9fe04`; it differs from the npm axe-core 4.14.0 `axe.js`
 only by the removed legacy Object.create fallback (replaced by `module.exports = Object.create;`).
 Do not describe it as byte-identical to the vendor file.
+
+## Outcome: 1.0.2 approved and published
+The Web Store approved 1.0.2 (reported 2026-12-28). The `new Function(...)` and `Function('return this')()` sites that
+remain in `vendor/axe.js` (core-js, doT, axe configure) were not flagged; they are unreachable in our flow (we only call
+`axe.run`; a jsdom run recorded zero dynamic Function calls). If a later version is flagged for them, the planned patch is:
+`Function('return this')()` -> `globalThis`, and a throwing stub for the unused doT/configure/core-js-arity sites.
+When upgrading axe-core, review `scripts/axe-patch.mjs` against the new file; the build fails if the block moved.
